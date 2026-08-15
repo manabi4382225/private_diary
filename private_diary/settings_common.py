@@ -1,23 +1,19 @@
 import os
-import environ
 from pathlib import Path
 from django.contrib.messages import constants as messages
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+import environ
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-# django-environ の初期化
-
-env = environ.Env()
-env.read_env(BASE_DIR / '.env')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # Application definition
+
+#環境設定
+env = environ.Env()
+env.read_env(BASE_DIR / '.env')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -33,7 +29,10 @@ INSTALLED_APPS = [
     'django.contrib.sites',
     'allauth',
     'allauth.account',
+
     'django_bootstrap5',
+
+    'django_ses',
 ]
 
 MIDDLEWARE = [
@@ -76,8 +75,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'private_diary',
-        'USER': env('DB_USER'),
-        'PASSWORD': env('DB_PASSWORD'),
+        'USER': os.environ.get('DB_USER'),
+        'PASSWORD': os.environ.get('DB_PASSWORD'),
         'HOST': '',
         'PORT': '',
     }
@@ -159,7 +158,7 @@ ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
 ACCOUNT_EMAIL_REQUIRED = True
 
 # ログイン/ログアウト後の遷移先を設定
-LOGIN_REDIRECT_URL = 'diary:index'
+LOGIN_REDIRECT_URL = 'diary:diary_list'
 ACCOUNT_LOGOUT_REDIRECT_URL = 'account_login'
 
 # ログアウトリンクのクリック一発でログアウトする設定
